@@ -1,0 +1,31 @@
+/* src/theme.css - Thème bleu très clair */
+
+body {
+  background-color: #f0f4ff !important;
+  color: #1a2332 !important;
+}
+
+.bg-gray-800, .bg-slate-800, .bg-white\/5,
+.bg-black\/30, .bg-gray-900, .bg-slate-900 {
+  background-color: #ffffff !important;
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.06) !important;
+  border: 1px solid #e0e9f5 !important;
+}
+
+.text-white, .text-gray-200, .text-gray-300,
+.text-gray-400, .text-gray-500 {
+  color: #1a2332 !important;
+}
+
+.text-cyan-400, .text-blue-400, .text-cyan-500,
+.text-blue-500, .text-purple-400 {
+  color: #3b82f6 !important;
+}
+
+.bg-gradient-to-br {
+  background: #f0f4ff !important;
+}
+
+.border-white\/10, .border-white\/20, .border-white\/30 {
+  border-color: #dce6f2 !important;
+}

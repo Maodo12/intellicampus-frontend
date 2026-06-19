@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import api from '../services/api';
+// import api from '../services/api'; // Commentez temporairement
 import { useNavigate } from 'react-router-dom';
 
 export default function Login() {
@@ -10,6 +10,27 @@ export default function Login() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    
+    // MODE DÉVELOPPEMENT : Accepter n'importe quel email/mdp
+    // ou vérifiez des credentials spécifiques
+    if (email && password) { // Accepte toute connexion non vide
+      // Simulez un token et un rôle
+      localStorage.setItem('token', 'fake-token-dev');
+      
+      // Déterminez le rôle basé sur l'email ou fixez-le
+      let role = 'STUDENT'; // Rôle par défaut
+      if (email.includes('admin')) role = 'ADMIN';
+      
+      localStorage.setItem('role', role);
+      
+      // Redirection
+      if (role === 'ADMIN') navigate('/admin');
+      else navigate('/student');
+    } else {
+      setError('Veuillez entrer un email et mot de passe');
+    }
+    
+    /* Code original commenté
     try {
       const res = await api.post('/auth/login', { email, password });
       localStorage.setItem('token', res.data.token);
@@ -19,9 +40,11 @@ export default function Login() {
     } catch (err) {
       setError('Email ou mot de passe incorrect');
     }
+    */
   };
 
   return (
+    // ... le reste du JSX reste identique
     <div className='min-h-screen bg-gray-900 flex items-center justify-center'>
       <div className='bg-gray-800 p-8 rounded-xl shadow-lg w-full max-w-md'>
         <h1 className='text-3xl font-bold text-cyan-400 text-center mb-2'>IntelliCampus</h1>
